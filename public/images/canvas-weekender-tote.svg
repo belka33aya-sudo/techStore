@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef0eb"/>
+      <stop offset="100%" stop-color="#dee2d9"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#spot)"/>
+  
+    <ellipse cx="400" cy="635" rx="210" ry="24" fill="#2c3330" opacity="0.16" filter="url(#blurShadow)"/>
+    <path d="M315 280 C315 170 485 170 485 280" fill="none" stroke="#6c503a" stroke-width="22" stroke-linecap="round"/>
+    <path d="M205 280 L595 280 L625 575 C625 595 608 608 588 608 L212 608 C192 608 175 595 175 575 Z" fill="#d8d1c2" stroke="#bfb7a5" stroke-width="3"/>
+    <rect x="180" y="510" width="440" height="98" rx="18" fill="#213d36"/>
+    <rect x="330" y="340" width="140" height="125" rx="8" fill="#cfc7b7"/>
+  
+</svg>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <meta name="description" content="Curated multi-category catalog — electronics, makeup, clothes, materials, workspace, and accessories." />
+  <title>TechStore — Full Product Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="demo-ribbon" id="mode-ribbon">
+    <span class="demo-dot"></span>
+    <span id="mode-ribbon-text">PRESENTATION DEMO · Simulated storefront &amp; Vigilia checkout</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="TechStore home">
+      <span class="brand-mark">T<span>.</span></span>
+      <span class="brand-name">techstore</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#catalog">Catalog</a>
+      <a href="#story">Why TechStore</a>
+      <a href="#footer">Support</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button search-toggle" id="search-toggle" aria-label="Search products" type="button">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+      </button>
+      <button class="bag-button" id="open-cart" type="button" aria-label="Open shopping bag">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span>Bag</span>
+        <b id="bag-count">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="store-intro-bar">
+      <div class="store-intro-inner">
+        <div class="store-intro-copy">
+          <p class="eyebrow"><span></span> Multi-category catalog</p>
+          <h1>Everything for the everyday.</h1>
+        </div>
+        <div class="store-intro-meta">
+          <span class="intro-pill">Electronics · Makeup · Clothes · Materials · Workspace · Accessories</span>
+          <span class="intro-pill accent">Free shipping over $100</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog section-wrap" id="catalog">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Full catalog</p>
+          <h2>Browse all <em>products.</em></h2>
+        </div>
+
+        <div class="catalog-controls">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+            <input id="search-input" type="search" placeholder="Search electronics, makeup, clothes, materials…" aria-label="Search products" />
+            <button id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+          </label>
+
+          <label class="sort-field">
+            <span class="sr-only">Sort products</span>
+            <select id="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filter-list" id="filters" role="group" aria-label="Filter by category">
+          <button class="filter-chip active" data-category="All" type="button">All <span data-count="All">24</span></button>
+        </div>
+        <span class="result-count" id="result-count">Showing 24 products</span>
+      </div>
+
+      <div class="product-grid" id="product-grid" aria-live="polite">
+        <div class="loading-state">Loading product catalog…</div>
+      </div>
+
+      <div class="no-results" id="no-results" hidden>
+        <p>No products matched your current filter or search.</p>
+        <button class="button button-outline" type="button" id="reset-filters">Reset filters</button>
+      </div>
+    </section>
+
+    <section class="value-strip" id="story">
+      <div>
+        <span class="value-icon">✳</span>
+        <span>
+          <b>Thoughtfully chosen</b>
+          <small>Minimalist hardware built for daily reliability.</small>
+        </span>
+      </div>
+      <div>
+        <span class="value-icon">↗</span>
+        <span>
+          <b>Server-verified pricing</b>
+          <small>Order totals &amp; shipping are calculated by Node.js.</small>
+        </span>
+      </div>
+      <div>
+        <span class="value-icon">⌁</span>
+        <span>
+          <b>Free shipping over $100</b>
+          <small>Flat $8.95 shipping under $100 · Simulated checkout.</small>
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark">T<span>.</span></span>
+        <span class="brand-name">techstore</span>
+      </a>
+      <p>Thoughtful technology, made part of everyday.</p>
+      <a href="mailto:hello@techstore.example">
+        hello@techstore.example
+        <svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TechStore</span>
+      <span>Presentation demo · No real payments are processed</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Product Detail Quick View Modal -->
+  <div class="modal-scrim" id="product-scrim"></div>
+  <section class="product-modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" aria-hidden="true">
+    <button class="close-button product-modal-close" id="close-product-modal" aria-label="Close product details" type="button">×</button>
+    <div class="product-modal-body">
+      <div class="product-modal-media">
+        <img id="pm-image" src="" alt="" />
+        <span class="product-badge" id="pm-badge" hidden></span>
+      </div>
+      <div class="product-modal-info">
+        <p class="eyebrow" id="pm-category"></p>
+        <h2 id="pm-title"></h2>
+        <p class="pm-finish" id="pm-finish"></p>
+        <div class="pm-rating-row">
+          <span class="product-rating" id="pm-rating"></span>
+        </div>
+        <div class="pm-price-row" id="pm-price"></div>
+        <p class="pm-description" id="pm-description"></p>
+        <ul class="pm-specs" id="pm-specs"></ul>
+        <div class="pm-actions">
+          <button class="button button-dark pm-add" id="pm-add" type="button">Add to bag</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-scrim" id="drawer-scrim"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow">Your selection</p>
+        <h2>Your bag <span id="drawer-count">(0)</span></h2>
+      </div>
+      <button class="close-button" id="close-cart" aria-label="Close bag" type="button">×</button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-empty" id="cart-empty">
+      <span class="empty-bag">⌁</span>
+      <h3>Your bag is empty</h3>
+      <p>Add any item from the catalog to preview the checkout flow.</p>
+      <button class="text-link" id="keep-shopping" type="button">Browse catalog <b>→</b></button>
+    </div>
+
+    <div class="drawer-footer" id="drawer-footer" hidden>
+      <div class="shipping-progress" id="shipping-progress"></div>
+      <div class="cart-total-line"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+      <div class="cart-total-line shipping-line"><span>Shipping</span><strong id="cart-shipping">Calculated at checkout</strong></div>
+      <button class="button button-dark checkout-open" id="start-checkout" type="button">
+        Continue to checkout
+        <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+      <p class="drawer-note">Simulated checkout · No real funds move</p>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-scrim" id="checkout-scrim"></div>
+  <section class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
+    <div class="checkout-modal-head">
+      <a class="brand" href="#top"><span class="brand-mark">T<span>.</span></span><span class="brand-name">techstore</span></a>
+      <button class="close-button" id="close-checkout" aria-label="Close checkout" type="button">×</button>
+    </div>
+    <div class="checkout-modal-body">
+      <div class="checkout-form-column">
+        <div class="checkout-breadcrumb"><span>Bag</span><b>›</b><strong>Checkout</strong></div>
+        <p class="eyebrow"><span></span> Almost yours</p>
+        <h2 id="checkout-title">Where should it <em>find you?</em></h2>
+        <p class="checkout-intro">Add your delivery details. You’ll review your order before continuing to Vigilia.</p>
+        <form id="checkout-form" novalidate>
+          <fieldset>
+            <legend>Contact</legend>
+            <label class="form-label">Full name<input name="name" autocomplete="name" required maxlength="100" placeholder="Alex Morgan" /></label>
+            <label class="form-label">Email address<input name="email" type="email" autocomplete="email" required maxlength="180" placeholder="alex@example.com" /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Delivery address</legend>
+            <label class="form-label">Street address<input name="address" autocomplete="street-address" required maxlength="180" placeholder="24 Rue des Fleurs" /></label>
+            <div class="form-row">
+              <label class="form-label">City<input name="city" autocomplete="address-level2" required maxlength="80" placeholder="Casablanca" /></label>
+              <label class="form-label">Postal code<input name="postalCode" autocomplete="postal-code" required maxlength="24" placeholder="20000" /></label>
+            </div>
+          </fieldset>
+          <div class="form-alert" id="checkout-error" role="alert" hidden></div>
+          <button class="button button-dark checkout-submit" id="checkout-submit" type="submit">
+            Continue with Vigilia
+            <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+          <p class="checkout-assurance"><span>◈</span> Your details stay with TechStore and are not sent as payment credentials.</p>
+        </form>
+      </div>
+
+      <aside class="checkout-summary">
+        <p class="eyebrow">Your order</p>
+        <div class="checkout-summary-items" id="checkout-summary-items"></div>
+        <div class="checkout-summary-totals">
+          <div><span>Subtotal</span><strong id="checkout-subtotal">$0.00</strong></div>
+          <div><span>Shipping</span><strong id="checkout-shipping">$0.00</strong></div>
+          <div class="total-line"><span>Total</span><strong id="checkout-total">$0.00</strong></div>
+        </div>
+        <div class="vigilia-callout">
+          <span class="vigilia-mini-mark">V</span>
+          <p><strong>Pay with Vigilia</strong><small>Protected by real-time risk analysis.</small></p>
+        </div>
+        <div class="demo-caption" id="checkout-mode-caption"><span class="demo-dot"></span> Presentation mode · simulated payment</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Vigilia Hosted Checkout Demo Modal -->
+  <div class="modal-scrim" id="vigilia-scrim"></div>
+  <section class="vigilia-modal" id="vigilia-modal" role="dialog" aria-modal="true" aria-labelledby="vigilia-title" aria-hidden="true">
+    <div class="vigilia-modal-top">
+      <div class="vigilia-brand"><span>V</span> Vigilia <small>HOSTED CHECKOUT DEMO</small></div>
+      <button class="close-button" id="close-vigilia" aria-label="Close demo checkout" type="button">×</button>
+    </div>
+    <div class="vigilia-progress">
+      <span class="done">1 <small>Order</small></span>
+      <i></i>
+      <span class="current">2 <small>Authorize</small></span>
+      <i></i>
+      <span>3 <small>Result</small></span>
+    </div>
+    <div class="vigilia-demo-banner"><span class="demo-dot"></span> Demo simulation · no real payment is sent</div>
+    <div class="vigilia-checkout-content">
+      <p class="eyebrow">Payment request</p>
+      <h2 id="vigilia-title">Pay <em>TechStore</em></h2>
+      <p class="vigilia-reference" id="vigilia-reference">Order TS-00000000</p>
+      <div class="vigilia-amount"><span>Total amount</span><strong id="vigilia-amount">$0.00</strong><small>USD</small></div>
+      <div class="demo-wallet-row">
+        <span class="wallet-symbol">▣</span>
+        <span><b>Vigilia Wallet</b><small>Demo account · •••• 2841</small></span>
+        <span class="wallet-check">✓</span>
+      </div>
+      <p class="vigilia-disclaimer">This presentation flow simulates the Vigilia checkout experience. It does not debit a wallet or credit a merchant account.</p>
+      <div class="demo-outcomes">
+        <button type="button" class="demo-outcome approve" data-outcome="APPROVED"><span>✓</span><b>Approve demo payment</b><small>Show successful risk decision</small></button>
+        <button type="button" class="demo-outcome review" data-outcome="PENDING_REVIEW"><span>◷</span><b>Send to review</b><small>Show analyst review state</small></button>
+        <button type="button" class="demo-outcome decline" data-outcome="REJECTED"><span>×</span><b>Decline demo payment</b><small>Show rejected state</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result Modal -->
+  <div class="modal-scrim" id="result-scrim"></div>
+  <section class="result-modal" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-hidden="true">
+    <button class="close-button result-close" id="close-result" aria-label="Close result" type="button">×</button>
+    <div class="result-seal" id="result-seal">✓</div>
+    <p class="eyebrow" id="result-eyebrow">DEMO PAYMENT RESULT</p>
+    <h2 id="result-title">Demo approved</h2>
+    <p class="result-copy" id="result-copy">The simulated payment is approved. Your order is ready for the store.</p>
+    <div class="result-order-ref"><span>TechStore order</span><strong id="result-reference">TS-00000000</strong></div>
+    <div class="result-demo-note" id="result-note">No real funds moved. Connect the Vigilia checkout-session API to use real payment decisions.</div>
+    <button class="button button-outline result-recheck" id="result-recheck" type="button" hidden>Check status again</button>
+    <button class="button button-dark result-done" id="result-done" type="button">Back to TechStore</button>
+  </section>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

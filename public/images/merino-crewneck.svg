@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef0eb"/>
+      <stop offset="100%" stop-color="#dfe3da"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#spot)"/>
+  
+    <ellipse cx="400" cy="635" rx="215" ry="26" fill="#25312c" opacity="0.16" filter="url(#blurShadow)"/>
+    <path d="M265 185 L340 165 C365 198 435 198 460 165 L535 185 L655 315 L595 375 L540 315 L540 600 L260 600 L260 315 L205 375 L145 315 Z" fill="#2c4942"/>
+    <path d="M335 167 C365 205 435 205 465 167 L452 184 C428 214 372 214 348 184 Z" fill="#1e352f"/>
+    <rect x="260" y="575" width="280" height="26" rx="4" fill="#223b35"/>
+    <path d="M145 315 L205 375 L192 388 L132 328 Z" fill="#223b35"/>
+    <path d="M655 315 L595 375 L608 388 L668 328 Z" fill="#223b35"/>
+  
+</svg>

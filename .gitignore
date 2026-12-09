@@ -1,0 +1,31 @@
+# Environment secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Dependencies & Node caches
+node_modules/
+.npm/
+.pnp.*
+.eslintcache
+
+# Logs & runtime outputs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+tmp/
+temp/
+.cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

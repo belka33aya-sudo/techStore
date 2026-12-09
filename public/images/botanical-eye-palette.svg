@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2ece7"/>
+      <stop offset="100%" stop-color="#e3d9d1"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#spot)"/>
+  
+    <ellipse cx="400" cy="600" rx="225" ry="26" fill="#443832" opacity="0.16" filter="url(#blurShadow)"/>
+    <rect x="170" y="255" width="460" height="325" rx="24" fill="#ebe3db" stroke="#cec2b6" stroke-width="3"/>
+    <rect x="195" y="280" width="410" height="275" rx="16" fill="#f8f5f1"/>
+    <rect x="220" y="308" width="108" height="102" rx="12" fill="#e5c8b5"/>
+    <rect x="346" y="308" width="108" height="102" rx="12" fill="#c98d74"/>
+    <rect x="472" y="308" width="108" height="102" rx="12" fill="#8b5a4b"/>
+    <rect x="220" y="428" width="108" height="102" rx="12" fill="#d8b594"/>
+    <rect x="346" y="428" width="108" height="102" rx="12" fill="#7d8c7b"/>
+    <rect x="472" y="428" width="108" height="102" rx="12" fill="#463834"/>
+  
+</svg>
