@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { randomUUID } from 'node:crypto';
 
@@ -16,7 +16,11 @@ const port = Number.parseInt(process.env.PORT || '3000', 10);
 const publicRoot = resolve('public');
 const paymentMode = (process.env.VIGILIA_CHECKOUT_MODE || 'mock').toLowerCase() === 'live' ? 'live' : 'mock';
 const vigiliaApiBaseUrl = (process.env.VIGILIA_API_BASE_URL || 'http://localhost:8080').replace(/\/+$/, '');
-const vigiliaMerchantToken = (process.env.VIGILIA_MERCHANT_TOKEN || '').trim();
+let vigiliaMerchantAccessToken = (process.env.VIGILIA_MERCHANT_ACCESS_TOKEN || process.env.VIGILIA_MERCHANT_TOKEN || '').trim();
+let vigiliaMerchantRefreshToken = (process.env.VIGILIA_MERCHANT_REFRESH_TOKEN || '').trim();
+const vigiliaMerchantEmail = (process.env.VIGILIA_MERCHANT_EMAIL || '').trim();
+const vigiliaMerchantPassword = process.env.VIGILIA_MERCHANT_PASSWORD || '';
+let vigiliaAuthRecoveryPromise = null;
 const publicBaseUrl = resolvePublicBaseUrl(process.env.PUBLIC_BASE_URL, host, port);
 const orders = new Map();
 
@@ -477,8 +481,7 @@ async function createVigiliaCheckoutSession(order) {
       body: JSON.stringify(payloadWithItems),
     });
   } catch (error) {
-    // Current Vigilia endpoints with strict schema validation reject unknown fields like `items` with 400.
-    // Retry once without `items` so live checkout keeps working until Vigilia enables item line support.
+    // Retry once without items so live checkout keeps working until Vigilia enables item line support.
     if (error instanceof HttpError && error.status === 400) {
       return callVigiliaApi('/api/v1/checkout/sessions', {
         method: 'POST',
@@ -489,30 +492,128 @@ async function createVigiliaCheckoutSession(order) {
   }
 }
 
-async function callVigiliaApi(path, options = {}) {
-  if (!vigiliaMerchantToken) {
-    throw new HttpError(503, 'VIGILIA_MERCHANT_TOKEN is not configured on the store backend.');
-  }
-  let upstreamResponse;
+async function persistVigiliaTokens(accessToken, refreshToken) {
+  const envPath = resolve('.env');
+  let lines = [];
   try {
-    upstreamResponse = await fetch(`${vigiliaApiBaseUrl}${path}`, {
-      ...options,
-      headers: {
-        'content-type': 'application/json',
-        authorization: `Bearer ${vigiliaMerchantToken}`,
-        ...(options.headers || {}),
-      },
+    lines = (await readFile(envPath, 'utf8')).split(/\r?\n/);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+
+  const updated = new Set();
+  const replacements = {
+    VIGILIA_MERCHANT_ACCESS_TOKEN: accessToken,
+    VIGILIA_MERCHANT_REFRESH_TOKEN: refreshToken,
+    VIGILIA_MERCHANT_TOKEN: accessToken,
+  };
+  lines = lines.map((line) => {
+    const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    const key = match?.[1];
+    if (!key || !(key in replacements)) return line;
+    updated.add(key);
+    return `${key}=${replacements[key]}`;
+  });
+  for (const [key, value] of Object.entries(replacements)) {
+    if (!updated.has(key)) lines.push(`${key}=${value}`);
+  }
+
+  const temporaryPath = `${envPath}.vigilia.tmp`;
+  await writeFile(temporaryPath, `${lines.join('\n').replace(/\n+$/, '')}\n`, { encoding: 'utf8', mode: 0o600 });
+  await rename(temporaryPath, envPath);
+  process.env.VIGILIA_MERCHANT_ACCESS_TOKEN = accessToken;
+  process.env.VIGILIA_MERCHANT_REFRESH_TOKEN = refreshToken;
+  process.env.VIGILIA_MERCHANT_TOKEN = accessToken;
+  vigiliaMerchantAccessToken = accessToken;
+  vigiliaMerchantRefreshToken = refreshToken;
+}
+
+async function requestVigiliaAuth(path, credentials) {
+  let response;
+  try {
+    response = await fetch(`${vigiliaApiBaseUrl}${path}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(credentials),
       signal: AbortSignal.timeout(10_000),
     });
   } catch (error) {
-    throw new HttpError(502, `Could not reach Vigilia API (${error.message || 'network error'}).`);
+    throw new HttpError(502, `Could not reach Vigilia authentication (${error.message || 'network error'}).`);
+  }
+
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) {
+    const message = payload && typeof payload.message === 'string' ? payload.message : '';
+    throw new HttpError(response.status, message || `Vigilia authentication failed (${response.status}).`);
+  }
+  const data = payload?.data || payload;
+  if (!data?.accessToken || !data?.refreshToken) {
+    throw new HttpError(502, 'Vigilia returned incomplete authentication tokens.');
+  }
+  await persistVigiliaTokens(String(data.accessToken), String(data.refreshToken));
+  return vigiliaMerchantAccessToken;
+}
+
+async function recoverVigiliaAuth() {
+  if (vigiliaAuthRecoveryPromise) return vigiliaAuthRecoveryPromise;
+  vigiliaAuthRecoveryPromise = (async () => {
+    if (vigiliaMerchantRefreshToken) {
+      try {
+        return await requestVigiliaAuth('/api/v1/auth/refresh', {
+          refreshToken: vigiliaMerchantRefreshToken,
+        });
+      } catch (error) {
+        if (!(error instanceof HttpError) || ![400, 401].includes(error.status)) throw error;
+      }
+    }
+    if (vigiliaMerchantEmail && vigiliaMerchantPassword) {
+      return requestVigiliaAuth('/api/v1/auth/login', {
+        email: vigiliaMerchantEmail,
+        password: vigiliaMerchantPassword,
+      });
+    }
+    throw new HttpError(503, 'Set VIGILIA_MERCHANT_EMAIL and VIGILIA_MERCHANT_PASSWORD to renew the expired merchant token.');
+  })();
+  try {
+    return await vigiliaAuthRecoveryPromise;
+  } finally {
+    vigiliaAuthRecoveryPromise = null;
+  }
+}
+
+async function callVigiliaApi(path, options = {}) {
+  const requestWithToken = async (token) => {
+    try {
+      return await fetch(`${vigiliaApiBaseUrl}${path}`, {
+        ...options,
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${token}`,
+          ...(options.headers || {}),
+        },
+        signal: AbortSignal.timeout(10_000),
+      });
+    } catch (error) {
+      throw new HttpError(502, `Could not reach Vigilia API (${error.message || 'network error'}).`);
+    }
+  };
+
+  let token = vigiliaMerchantAccessToken;
+  if (!token) token = await recoverVigiliaAuth();
+  let upstreamResponse = await requestWithToken(token);
+  if (upstreamResponse.status === 401) {
+    token = await recoverVigiliaAuth();
+    upstreamResponse = await requestWithToken(token);
   }
 
   const payload = await upstreamResponse.json().catch(() => null);
   if (!upstreamResponse.ok) {
     const upstreamMessage = payload && typeof payload.message === 'string' ? payload.message : '';
-    if (upstreamResponse.status === 401 || upstreamResponse.status === 403) {
-      throw new HttpError(502, 'Vigilia rejected the store merchant credentials.');
+    if (upstreamResponse.status === 401) {
+      throw new HttpError(502, 'Vigilia rejected the renewed merchant credentials.');
+    }
+    if (upstreamResponse.status === 403) {
+      throw new HttpError(502, 'The Vigilia merchant account is not allowed to use this API operation.');
     }
     if (upstreamResponse.status === 400 || upstreamResponse.status === 404 || upstreamResponse.status === 409) {
       throw new HttpError(upstreamResponse.status, upstreamMessage || `Vigilia rejected the request (${upstreamResponse.status}).`);
@@ -574,7 +675,10 @@ function applyVigiliaSessionToOrder(order, session) {
 
 async function handleApi(request, response, pathname) {
   if (pathname === '/api/config' && request.method === 'GET') {
-    return json(response, 200, { paymentMode, liveCheckoutConfigured: Boolean(vigiliaMerchantToken) });
+    const authConfigured = Boolean(
+      vigiliaMerchantAccessToken || vigiliaMerchantRefreshToken || (vigiliaMerchantEmail && vigiliaMerchantPassword),
+    );
+    return json(response, 200, { paymentMode, liveCheckoutConfigured: authConfigured });
   }
   if (pathname === '/api/products' && request.method === 'GET') {
     return json(response, 200, { items: products });
@@ -772,7 +876,17 @@ const server = createServer(async (request, response) => {
   return serveStatic(response, url.pathname);
 });
 
-server.listen(port, host, () => {
-  console.log(`TechStore is running at http://${host}:${port}`);
-  console.log(`Payment mode: ${paymentMode.toUpperCase()} (public return base: ${publicBaseUrl})`);
-});
+if (process.argv.includes('--verify-vigilia-auth')) {
+  try {
+    await callVigiliaApi('/api/v1/merchant/me', { method: 'GET' });
+    console.log('Vigilia merchant authentication verified with GET /api/v1/merchant/me.');
+  } catch (error) {
+    console.error(error.message || 'Vigilia merchant authentication verification failed.');
+    process.exitCode = 1;
+  }
+} else {
+  server.listen(port, host, () => {
+    console.log(`TechStore is running at http://${host}:${port}`);
+    console.log(`Payment mode: ${paymentMode.toUpperCase()} (public return base: ${publicBaseUrl})`);
+  });
+}

@@ -31,7 +31,7 @@ Mock outcomes are simulations only and do not call Vigilia or move funds.
 
 1. Set `VIGILIA_CHECKOUT_MODE=live` in `.env`.
 2. Set `VIGILIA_API_BASE_URL=http://localhost:8080` (or the Vigilia service hostname if running in Docker).
-3. Set `VIGILIA_MERCHANT_TOKEN=<your Vigilia merchant bearer token>` (kept strictly on the Node backend).
+3. Set `VIGILIA_MERCHANT_EMAIL` and `VIGILIA_MERCHANT_PASSWORD` in the local `.env` file. The Node backend logs in server-side, refreshes and rotates tokens as needed, and persists access/refresh tokens to `.env`.
 4. Set `PUBLIC_BASE_URL` to the browser-reachable store URL (e.g. `http://localhost:3000`).
 
 When the customer clicks **Continue with Vigilia**:
@@ -47,4 +47,7 @@ See `.env.example`:
 - `PUBLIC_BASE_URL` is the browser-reachable base URL used to build Vigilia’s `returnUrl` (`/order-result`).
 - `VIGILIA_CHECKOUT_MODE` selects `mock` or `live`.
 - `VIGILIA_API_BASE_URL` sets Vigilia’s server-to-server base URL (`http://localhost:8080` by default).
-- `VIGILIA_MERCHANT_TOKEN` sets the Vigilia merchant JWT bearer token (backend-only; never exposed via `/api/config` or browser assets).
+- `VIGILIA_MERCHANT_EMAIL` and `VIGILIA_MERCHANT_PASSWORD` are used only by the backend for initial login or re-login.
+- `VIGILIA_MERCHANT_ACCESS_TOKEN` and `VIGILIA_MERCHANT_REFRESH_TOKEN` store the backend-managed token pair. `VIGILIA_MERCHANT_TOKEN` remains supported as a legacy initial access token.
+
+To verify merchant authentication without creating a checkout or payment, run `node server.mjs --verify-vigilia-auth`. This makes only `GET /api/v1/merchant/me`.

@@ -6,12 +6,28 @@ const state = {
   products: [],
   cart: readCart(),
   category: 'All',
+  brand: null,
   search: '',
   sort: 'featured',
   mode: 'mock',
   order: null,
   activeProductId: null,
   pendingVerification: null,
+};
+
+const brandPicks = {
+  Apple: ['studio-headphones', 'focus-webcam', 'aluminum-laptop-stand'],
+  Samsung: ['arc-speaker', 'stride-band', 'focus-webcam'],
+  adidas: ['merino-crewneck', 'organic-cotton-tee', 'tailored-chino-trousers'],
+  Nike: ['linen-overshirt', 'organic-cotton-tee', 'tailored-chino-trousers'],
+  'L’Oréal Paris': ['velvet-lip-tint', 'silk-serum-foundation', 'petal-cream-blush'],
+  Chanel: ['velvet-lip-tint', 'petal-cream-blush', 'botanical-eye-palette'],
+  Dior: ['silk-serum-foundation', 'botanical-eye-palette', 'velvet-lip-tint'],
+  'H&M': ['organic-cotton-tee', 'linen-overshirt', 'merino-crewneck'],
+  Zara: ['linen-overshirt', 'tailored-chino-trousers', 'organic-cotton-tee'],
+  Puma: ['merino-crewneck', 'organic-cotton-tee', 'tailored-chino-trousers'],
+  JBL: ['arc-speaker', 'studio-headphones'],
+  More: ['ceramic-pour-over', 'halo-lamp', 'leather-card-holder', 'canvas-weekender-tote'],
 };
 
 const byId = (id) => document.getElementById(id);
@@ -57,10 +73,35 @@ function shipping() {
 
 function selectCategory(category) {
   state.category = category;
+  state.brand = null;
   document.querySelectorAll('[data-category]').forEach((chip) => {
     chip.classList.toggle('active', chip.dataset.category === category);
   });
+  document.querySelectorAll('[data-brand]').forEach((button) => {
+    button.classList.remove('active');
+    button.setAttribute('aria-pressed', 'false');
+  });
   renderCatalog();
+  byId('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function selectBrand(brand) {
+  if (!brandPicks[brand]) return;
+  state.brand = brand;
+  state.category = 'All';
+  state.search = '';
+  byId('search-input').value = '';
+  byId('clear-search').hidden = true;
+  document.querySelectorAll('[data-category]').forEach((chip) => {
+    chip.classList.toggle('active', chip.dataset.category === 'All');
+  });
+  document.querySelectorAll('[data-brand]').forEach((button) => {
+    const selected = button.dataset.brand === brand;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  renderCatalog();
+  byId('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function renderCategoryChips() {
@@ -86,10 +127,12 @@ function renderCategoryChips() {
 
 function getFilteredProducts() {
   const query = state.search.toLowerCase();
+  const brandIds = state.brand ? new Set(brandPicks[state.brand] || []) : null;
   const filtered = state.products.filter((product) => {
     const categoryMatch = state.category === 'All' || product.category === state.category;
+    const brandMatch = !brandIds || brandIds.has(product.id);
     const searchable = `${product.name} ${product.category} ${product.description} ${product.finish || ''}`.toLowerCase();
-    return categoryMatch && (!query || searchable.includes(query));
+    return categoryMatch && brandMatch && (!query || searchable.includes(query));
   });
 
   if (state.sort === 'price-asc') return [...filtered].sort((a, b) => a.price - b.price);
@@ -135,6 +178,11 @@ function renderProduct(product) {
 function renderCatalog() {
   const filtered = getFilteredProducts();
   const grid = byId('product-grid');
+  byId('catalog-title').innerHTML = state.brand === 'More'
+    ? 'More <em>to explore.</em>'
+    : state.brand
+      ? `${safe(state.brand)} <em>picks.</em>`
+      : 'Explore the <em>collection.</em>';
   grid.innerHTML = filtered.map(renderProduct).join('');
   byId('no-results').hidden = filtered.length > 0;
   byId('result-count').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'product' : 'products'}`;
@@ -165,7 +213,7 @@ function renderCart() {
       </div>
       <div class="cart-item-copy">
         <strong>${safe(product.name)}</strong>
-        <small>${currency.format(product.price)} each</small>
+        <small>${safe(product.category)} · ${currency.format(product.price)} each</small>
         <div class="quantity-control">
           <button data-quantity="${safe(product.id)}" data-delta="-1" aria-label="Decrease quantity" type="button">−</button>
           <span>${quantity}</span>
@@ -204,7 +252,7 @@ function renderCheckoutSummary() {
       </div>
       <div class="summary-item-copy">
         <b>${safe(product.name)}</b>
-        <small>Qty ${quantity} · ${currency.format(product.price)}</small>
+        <small>${safe(product.category)} · Qty ${quantity} · ${currency.format(product.price)}</small>
       </div>
       <strong>${currency.format(product.price * quantity)}</strong>
     </div>`)
@@ -339,7 +387,7 @@ function renderLiveResult(order, vigiliaStatus) {
       tone: '',
       eyebrow: 'VIGILIA PAYMENT CONFIRMED',
       title: 'Payment approved',
-      copy: 'Vigilia confirmed your payment and TechStore has marked your order as paid.',
+      copy: 'Vigilia confirmed your payment and Vigilia Boutique has marked your order as paid.',
       reference: order.reference,
       note: order.vigiliaTransactionId
         ? `Verified server-side with Vigilia · Transaction ${order.vigiliaTransactionId}`
@@ -400,7 +448,7 @@ async function verifyReturnedOrder(orderId, sessionId) {
     title: 'Verifying payment…',
     copy: 'Confirming your payment status directly with Vigilia from the store server.',
     reference: orderId,
-    note: 'Please wait while TechStore verifies the session result.',
+    note: 'Please wait while Vigilia Boutique verifies the session result.',
   });
 
   try {
@@ -414,7 +462,7 @@ async function verifyReturnedOrder(orderId, sessionId) {
       tone: 'decline',
       eyebrow: 'VERIFICATION ERROR',
       title: 'Could not verify payment',
-      copy: error.message || 'TechStore could not confirm this checkout session with Vigilia.',
+      copy: error.message || 'Vigilia Boutique could not confirm this checkout session with Vigilia.',
       reference: orderId,
       note: 'Your order was not marked paid and your bag has not been cleared.',
     });
@@ -508,7 +556,7 @@ async function finishDemoPayment(outcome) {
       eyebrow: 'DEMO PAYMENT RESULT',
       title: approved ? 'Demo approved' : review ? 'Demo sent for review' : 'Demo declined',
       copy: approved
-        ? 'The simulated payment was approved. In a live flow, Vigilia would credit TechStore after the trusted payment decision.'
+        ? 'The simulated payment was approved. In a live flow, Vigilia would credit Vigilia Boutique after the trusted payment decision.'
         : review
           ? 'The simulated payment is waiting for analyst review. In a live flow, the merchant would receive the result after review.'
           : 'The simulated payment was declined. In a live flow, the buyer’s reserved funds would be released.',
@@ -562,10 +610,13 @@ function bindEvents() {
 
   document.querySelectorAll('[data-category]').forEach((button) => {
     button.addEventListener('click', () => {
-      state.category = button.dataset.category;
-      document.querySelectorAll('[data-category]').forEach((chip) => chip.classList.toggle('active', chip === button));
-      renderCatalog();
+      selectCategory(button.dataset.category);
     });
+  });
+
+  document.querySelectorAll('[data-brand]').forEach((button) => {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => selectBrand(button.dataset.brand));
   });
 
   byId('search-input').addEventListener('input', (event) => {
@@ -593,12 +644,17 @@ function bindEvents() {
 
   byId('reset-filters').addEventListener('click', () => {
     state.category = 'All';
+    state.brand = null;
     state.search = '';
     state.sort = 'featured';
     byId('search-input').value = '';
     byId('clear-search').hidden = true;
     byId('sort-select').value = 'featured';
     document.querySelectorAll('[data-category]').forEach((chip) => chip.classList.toggle('active', chip.dataset.category === 'All'));
+    document.querySelectorAll('[data-brand]').forEach((button) => {
+      button.classList.remove('active');
+      button.setAttribute('aria-pressed', 'false');
+    });
     renderCatalog();
   });
 

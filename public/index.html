@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f6f4ef" />
   <meta name="description" content="Curated multi-category catalog — electronics, makeup, clothes, materials, workspace, and accessories." />
-  <title>TechStore — Full Product Catalog</title>
+  <title>Vigilia Boutique — Curated Collection</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,14 +18,15 @@
   </div>
 
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="TechStore home">
-      <span class="brand-mark">T<span>.</span></span>
-      <span class="brand-name">techstore</span>
+    <a class="brand" href="#top" aria-label="Vigilia Boutique home">
+      <span class="brand-mark">V<span>.</span></span>
+      <span class="brand-name">Vigilia Boutique</span>
     </a>
 
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#catalog">Catalog</a>
-      <a href="#story">Why TechStore</a>
+      <a href="#brands">Brands</a>
+      <a href="#story">Our story</a>
       <a href="#footer">Support</a>
     </nav>
 
@@ -45,21 +46,90 @@
     <section class="store-intro-bar">
       <div class="store-intro-inner">
         <div class="store-intro-copy">
-          <p class="eyebrow"><span></span> Multi-category catalog</p>
-          <h1>Everything for the everyday.</h1>
+          <p class="eyebrow"><span></span> Your one-stop boutique</p>
+          <h1>Discover a world<br /><em>of possibilities.</em></h1>
+          <p class="hero-description">Fashion, beauty, home, tech and more — all in one place.</p>
+          <a class="button button-dark hero-cta" href="#categories">Explore our categories <span aria-hidden="true">→</span></a>
         </div>
-        <div class="store-intro-meta">
-          <span class="intro-pill">Electronics · Makeup · Clothes · Materials · Workspace · Accessories</span>
-          <span class="intro-pill accent">Free shipping over $100</span>
+        <div class="hero-art" aria-label="A selection from the Vigilia Boutique collection">
+          <div class="hero-image-frame">
+            <img src="/images/vigilia-boutique-hero.jpg" alt="A warm boutique setting with fashion, beauty, home, and technology pieces" />
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="category-showcase section-wrap" id="categories" aria-labelledby="category-title">
+      <div class="editorial-heading">
+        <div>
+          <p class="eyebrow"><span></span> Browse the edit</p>
+          <h2 id="category-title">Shop by <em>category.</em></h2>
+        </div>
+        <a class="text-link" href="#catalog">View the full collection <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="category-grid">
+        <button class="category-card" data-category="Electronics" type="button">
+          <span class="category-image"><img src="/images/category-electronics.jpg" alt="" /></span>
+          <span class="category-name">Electronics</span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-card" data-category="Makeup" type="button">
+          <span class="category-image"><img src="/images/category-makeup.jpg" alt="" /></span>
+          <span class="category-name">Makeup</span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-card" data-category="Clothes" type="button">
+          <span class="category-image"><img src="/images/category-clothes.jpg" alt="" /></span>
+          <span class="category-name">Clothes</span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-card" data-category="Materials" type="button">
+          <span class="category-image"><img src="/images/category-materials.jpg" alt="" /></span>
+          <span class="category-name">Materials</span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-card" data-category="Workspace" type="button">
+          <span class="category-image"><img src="/images/category-workspace.jpg" alt="" /></span>
+          <span class="category-name">Workspace</span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-card" data-category="Accessories" type="button">
+          <span class="category-image"><img src="/images/category-accessories.jpg" alt="" /></span>
+          <span class="category-name">Accessories</span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="brand-showcase section-wrap" id="brands" aria-labelledby="brand-title">
+      <div class="brand-heading">
+        <div>
+          <p class="eyebrow"><span></span> Meet the collection</p>
+          <h2 id="brand-title">Shop by <em>brands.</em></h2>
+        </div>
+        <p class="brand-intro">A curated roll call across fashion, beauty, home, and tech.</p>
+      </div>
+      <div class="brand-grid">
+        <button class="brand-wordmark" data-brand="Apple" aria-label="Shop Apple picks" type="button"><img src="/images/brand-apple.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="Samsung" aria-label="Shop Samsung picks" type="button"><img src="/images/brand-samsung.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="adidas" aria-label="Shop adidas picks" type="button"><img src="/images/brand-adidas.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="Nike" aria-label="Shop Nike picks" type="button"><img src="/images/brand-nike.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="L’Oréal Paris" aria-label="Shop L’Oréal Paris picks" type="button"><img src="/images/brand-loreal.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="Chanel" aria-label="Shop Chanel picks" type="button"><img src="/images/brand-chanel.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="Dior" aria-label="Shop Dior picks" type="button"><img src="/images/brand-dior.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="H&amp;M" aria-label="Shop H&amp;M picks" type="button"><img src="/images/brand-hm.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="Zara" aria-label="Shop Zara picks" type="button"><img src="/images/brand-zara.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="Puma" aria-label="Shop Puma picks" type="button"><img src="/images/brand-puma.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="JBL" aria-label="Shop JBL picks" type="button"><img src="/images/brand-jbl.png" alt="" /></button>
+        <button class="brand-wordmark" data-brand="More" aria-label="Shop more picks" type="button"><img src="/images/brand-more.png" alt="" /></button>
       </div>
     </section>
 
     <section class="catalog section-wrap" id="catalog">
       <div class="section-heading">
         <div>
-          <p class="eyebrow"><span></span> Full catalog</p>
-          <h2>Browse all <em>products.</em></h2>
+          <p class="eyebrow"><span></span> Thoughtfully selected</p>
+          <h2 id="catalog-title">Explore the <em>collection.</em></h2>
         </div>
 
         <div class="catalog-controls">
@@ -98,6 +168,25 @@
       </div>
     </section>
 
+    <section class="editorial-promos section-wrap" aria-label="Featured collections">
+      <article class="promo-card promo-workspace">
+        <div class="promo-copy">
+          <p class="eyebrow">Make space for focus</p>
+          <h2>Workday,<br /><em>well considered.</em></h2>
+          <button class="promo-link" data-category="Workspace" type="button">Explore workspace <span aria-hidden="true">↗</span></button>
+        </div>
+        <img src="/images/halo-lamp.jpg" alt="Sculptural desk lamp for a considered workspace" loading="lazy" />
+      </article>
+      <article class="promo-card promo-beauty">
+        <div class="promo-copy">
+          <p class="eyebrow">Small daily rituals</p>
+          <h2>A softer kind<br /><em>of statement.</em></h2>
+          <button class="promo-link" data-category="Makeup" type="button">Explore makeup <span aria-hidden="true">↗</span></button>
+        </div>
+        <img src="/images/petal-cream-blush.svg" alt="Petal cream blush from the makeup collection" loading="lazy" />
+      </article>
+    </section>
+
     <section class="value-strip" id="story">
       <div>
         <span class="value-icon">✳</span>
@@ -126,17 +215,17 @@
   <footer class="site-footer" id="footer">
     <div class="footer-top">
       <a class="brand footer-brand" href="#top">
-        <span class="brand-mark">T<span>.</span></span>
-        <span class="brand-name">techstore</span>
+        <span class="brand-mark">V<span>.</span></span>
+        <span class="brand-name">Vigilia Boutique</span>
       </a>
       <p>Thoughtful technology, made part of everyday.</p>
-      <a href="mailto:hello@techstore.example">
-        hello@techstore.example
+      <a href="mailto:hello@vigiliaboutique.example">
+        hello@vigiliaboutique.example
         <svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
       </a>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 TechStore</span>
+      <span>© 2026 Vigilia Boutique</span>
       <span>Presentation demo · No real payments are processed</span>
       <a href="#top">Back to top ↑</a>
     </div>
@@ -204,7 +293,7 @@
   <div class="modal-scrim" id="checkout-scrim"></div>
   <section class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
     <div class="checkout-modal-head">
-      <a class="brand" href="#top"><span class="brand-mark">T<span>.</span></span><span class="brand-name">techstore</span></a>
+      <a class="brand" href="#top"><span class="brand-mark">V<span>.</span></span><span class="brand-name">Vigilia Boutique</span></a>
       <button class="close-button" id="close-checkout" aria-label="Close checkout" type="button">×</button>
     </div>
     <div class="checkout-modal-body">
@@ -232,7 +321,7 @@
             Continue with Vigilia
             <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </button>
-          <p class="checkout-assurance"><span>◈</span> Your details stay with TechStore and are not sent as payment credentials.</p>
+          <p class="checkout-assurance"><span>◈</span> Your details stay with Vigilia Boutique and are not sent as payment credentials.</p>
         </form>
       </div>
 
@@ -270,7 +359,7 @@
     <div class="vigilia-demo-banner"><span class="demo-dot"></span> Demo simulation · no real payment is sent</div>
     <div class="vigilia-checkout-content">
       <p class="eyebrow">Payment request</p>
-      <h2 id="vigilia-title">Pay <em>TechStore</em></h2>
+      <h2 id="vigilia-title">Pay <em>Vigilia Boutique</em></h2>
       <p class="vigilia-reference" id="vigilia-reference">Order TS-00000000</p>
       <div class="vigilia-amount"><span>Total amount</span><strong id="vigilia-amount">$0.00</strong><small>USD</small></div>
       <div class="demo-wallet-row">
@@ -295,10 +384,10 @@
     <p class="eyebrow" id="result-eyebrow">DEMO PAYMENT RESULT</p>
     <h2 id="result-title">Demo approved</h2>
     <p class="result-copy" id="result-copy">The simulated payment is approved. Your order is ready for the store.</p>
-    <div class="result-order-ref"><span>TechStore order</span><strong id="result-reference">TS-00000000</strong></div>
+    <div class="result-order-ref"><span>Vigilia Boutique order</span><strong id="result-reference">TS-00000000</strong></div>
     <div class="result-demo-note" id="result-note">No real funds moved. Connect the Vigilia checkout-session API to use real payment decisions.</div>
     <button class="button button-outline result-recheck" id="result-recheck" type="button" hidden>Check status again</button>
-    <button class="button button-dark result-done" id="result-done" type="button">Back to TechStore</button>
+    <button class="button button-dark result-done" id="result-done" type="button">Back to Vigilia Boutique</button>
   </section>
 
   <script type="module" src="/app.js"></script>
